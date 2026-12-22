@@ -1,0 +1,56 @@
+
+#include <IRremote.h>
+
+int RECV_PIN = 2;
+
+int LED1 = 8;
+int LED2 = 9;
+int LED3 = 10;
+
+IRrecv irrecv(RECV_PIN);
+decode_results results;
+
+bool s1 = false;
+bool s2 = false;
+bool s3 = false;
+
+void setup()
+{
+  Serial.begin(9600);
+
+  pinMode(LED1, OUTPUT);
+  pinMode(LED2, OUTPUT);
+  pinMode(LED3, OUTPUT);
+
+  irrecv.enableIRIn();
+}
+
+void loop()
+{
+  if (irrecv.decode(&results))
+  {
+    unsigned long code = results.value;
+
+    Serial.println(code, HEX);
+
+    if (code == 0x6F905583)
+    {
+      s1 = !s1;
+      digitalWrite(LED1, s1);
+    }
+
+    else if (code == 0x6F985583)
+    {
+      s2 = !s2;
+      digitalWrite(LED2, s2);
+    }
+
+    else if (code == 0x6C935583)
+    {
+      s3 = !s3;
+      digitalWrite(LED3, s3);
+    }
+
+    irrecv.resume();
+  }
+}
